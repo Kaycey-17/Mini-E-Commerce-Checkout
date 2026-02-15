@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New-Goods Online Store</title>
+
+<!-- Bootstrap 5 CDN -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="bg-light">
+<div class="bg-dark text-white text-center py-3">
+  <h4 class="mb-0">🔥 Super Special Sale — 10% OFF on Orders ₱1000+</h4>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-dark bg-dark">
+  <div class="container d-flex align-items-center">
+
+    <a class="navbar-brand d-flex align-items-center" href="#">
+      <img src="Images/shopping-cart-black-white-digital-app-icon-logo-background_1058532-21642.png"
+           alt="Logo"
+           width="40"
+           class="me-2">
+      New-Goods Online Store
+    </a>
+
+        <div class="d-flex gap-3 ms-auto">
+            <!-- SEARCH BAR -->
+            <form class="d-flex" role="search" onsubmit="searchProduct(event)">
+                <input class="form-control form-control-sm me-2"
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search products..."
+                    aria-label="Search">
+                <button class="btn btn-outline-warning btn-sm" type="submit">
+                    <i class="bi bi-search"></i>
+                </button>
+            </form>
+            <button class="btn btn-outline-light" disabled>
+                <i class="bi bi-basket3"></i> Products</button>
+            <button class="btn btn-outline-light position-relative"
+                data-bs-toggle="modal"
+                data-bs-target="#cartModal">
+                <i class="bi bi-cart3"></i> Cart
+                <span id="cartCount"
+                    class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                    0
+                </span>
+            </button>
+        </div>
+  </div>
+</nav>
+
+<div class="container mt-4">
+
+  <!-- PRODUCTS -->
+  <h3 class="fw-bold mb-4 text-center">🛍 Products Available</h3>
+    <hr class="mb-5">
+
+    <div class="mb-4 text-center">
+  <button class="btn btn-outline-dark me-2" onclick="filterCategory('All')">All</button>
+  <button class="btn btn-outline-dark me-2" onclick="filterCategory('Supplies')">Supplies</button>
+  <button class="btn btn-outline-dark me-2" onclick="filterCategory('Electronics')">Electronics</button>
+  <button class="btn btn-outline-dark me-2" onclick="filterCategory('Accessories')">Accessories</button>
+    </div>
+
+
+  <div class="row">
+
+  <div class="col-md-4 mb-3" data-category="Supplies">
+    <div class="card h-100">
+
+        <img src="Images/71vrP7GOBLL.png" class="card-img-top" alt="Notebook">
+      <div class="card-body">
+        <h5>Notebook</h5>
+        <p>School Supplies</p>
+        <p>₱120</p>
+        <button class="btn btn-primary btn-sm"
+          onclick="addToCart(1, 'Notebook', 120)">
+          Add to Cart
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4 mb-3" data-category="Supplies">
+    <div class="card h-100">
+
+        <img src="Images/fa03142c6558a4145735fb8359ccbed1.png_720x720q80.png" class="card-img-top" alt="Ballpen">
+      <div class="card-body">
+        <h5>Ballpen Pack</h5>
+        <p>School Supplies</p>
+        <p>₱80</p>
+        <button class="btn btn-primary btn-sm"
+          onclick="addToCart(2, 'Ballpen Pack', 80)">
+          Add to Cart
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4 mb-3" data-category="Supplies">
+    <div class="card h-100">
+
+        <img src="Images/imagesCorrection.png" class="card-img-top" alt="Correction Tape">
+      <div class="card-body">
+        <h5>Correction Tape</h5>
+        <p>School Supplies</p>
+        <p>₱35</p>
+        <button class="btn btn-primary btn-sm"
+          onclick="addToCart(3, 'Correction Tape', 35)">
+          Add to Cart
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4 mb-3" data-category="Supplies">
+    <div class="card h-100">
+
+        <img src="Images/imagesMarker.png" class="card-img-top" alt="Marker">
+      <div class="card-body">
+        <h5>Permanent Marker</h5>
+        <p>School Supplies</p>
+        <p>₱55</p>
+        <button class="btn btn-primary btn-sm"
+          onclick="addToCart(4, 'Permanent Marker', 55)">
+          Add to Cart
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4 mb-3" data-category="Supplies">
+    <div class="card h-100">
+
+        <img src="Images/westcott-school-left-and-right-handed-kids-scissors-5-inch-pointed-364.png" class="card-img-top" alt="Scissors">
+      <div class="card-body">
+        <h5>Scissors</h5>
+        <p>School Supplies</p>
+        <p>₱39</p>
+        <button class="btn btn-primary btn-sm"
+          onclick="addToCart(5, 'Scissors', 39)">
+          Add to Cart
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4 mb-3" data-category="Electronics">
+    <div class="card h-100">
+
+        <img src="Images/macbook-air-size-unselect-202601-gallery-1_FMT_WHH.png" class="card-img-top" alt="Macbook Air">
+      <div class="card-body">
+        <h5>Macbook Air</h5>
+        <p>Electronics</p>
+        <p>₱64,990</p>
+        <button class="btn btn-primary btn-sm"
+          onclick="addToCart(6, 'Macbook Air', 64990)">
+          Add to Cart
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4 mb-3" data-category="Electronics">
+    <div class="card h-100">
+
+        <img src="Images/491e2dd5e0d1466f8ee5b0cd010451ae.png" class="card-img-top" alt="Headphones">
+      <div class="card-body">
+        <h5>Headphones</h5>
+        <p>Electronics</p>
+        <p>₱599</p>
+        <button class="btn btn-primary btn-sm"
+          onclick="addToCart(7, 'Headphones', 599)">
+          Add to Cart
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4 mb-3" data-category="Electronics">
+    <div class="card h-100">
+
+        <img src="Images/imagesBank.png" class="card-img-top" alt="Power Bank">
+      <div class="card-body">
+        <h5>Power Bank</h5>
+        <p>Electronics</p>
+        <p>₱1,500</p>
+        <button class="btn btn-primary btn-sm"
+          onclick="addToCart(8, 'Power Bank', 1500)">
+          Add to Cart
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="col-md-4 mb-3" data-category="Accessories">
+    <div class="card h-100">
+
+        <img src="Images/for-arts-sake-2156-1221391-1.png" class="card-img-top" alt="Necklace">
+      <div class="card-body">
+        <h5>Necklace</h5>
+        <p>Accessories</p>
+        <p>₱10,599</p>
+        <button class="btn btn-primary btn-sm"
+          onclick="addToCart(9, 'Necklace', 10599)">
+          Add to Cart
+        </button>
+      </div>
+    </div>
+  </div>
+
+  
+</div>
+
+
+<!-- CART MODAL -->
+<div class="modal fade" id="cartModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+
+      <div class="modal-header bg-dark text-white">
+        <h5 class="modal-title">Your Shopping Cart</h5>
+        <button type="button" class="btn-close btn-close-white"
+          data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <table class="table table-bordered">
+          <thead class="table-dark">
+            <tr>
+              <th>Product</th>
+              <th>Price</th>
+              <th>Qty</th>
+              <th>Total</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="cartModalBody"></tbody>
+        </table>
+
+        <button class="btn btn-danger btn-sm" onclick="clearCart()">Clear Cart</button>
+
+        <hr>
+
+<div class="row">
+  <div class="col-md-12 ms-auto">
+
+    <div class="card">
+      <div class="card-body">
+
+        <h5 class="mb-3">Order Summary</h5>
+
+        <p class="d-flex justify-content-between">
+          <span>Subtotal:</span>
+          <span>₱<span id="subtotal">0.00</span></span>
+        </p>
+
+        <p class="d-flex justify-content-between">
+          <span>Discount:</span>
+          <span>₱<span id="discount">0.00</span></span>
+        </p>
+
+        <p class="d-flex justify-content-between">
+          <span>Tax (12%):</span>
+          <span>₱<span id="tax">0.00</span></span>
+        </p>
+
+        <p class="d-flex justify-content-between">
+          <span>Shipping: (if spent more than ₱500)</span>
+          <span>₱<span id="shipping">0.00</span></span>
+        </p>
+
+        <hr>
+
+        <h5 class="d-flex justify-content-between">
+          <span>Grand Total:</span>
+          <span class="text-danger">
+            ₱<span id="grandTotal">0.00</span>
+          </span>
+        </h5>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary"
+          data-bs-dismiss="modal">
+          Continue Shopping
+        </button>
+
+        <button class="btn btn-success"
+          data-bs-dismiss="modal"
+          data-bs-toggle="modal"
+          data-bs-target="#checkoutModal">
+          Proceed to Checkout
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- CHECKOUT MODAL -->
+<div class="modal fade" id="checkoutModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header bg-dark text-white">
+        <h5 class="modal-title">Checkout</h5>
+        <button type="button" class="btn-close btn-close-white"
+          data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <form id="checkoutForm" novalidate>
+
+          <div class="mb-3">
+            <label class="form-label">Full Name</label>
+            <input type="text" id="fullName" class="form-control" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" id="email" class="form-control" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Payment Method</label>
+            <select id="payment" class="form-select" required>
+              <option value="">Select</option>
+              <option>Cash</option>
+              <option>GCash</option>
+              <option>Card</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Delivery Option</label>
+            <select id="delivery" class="form-select" required>
+              <option value="">Select</option>
+              <option>Pickup</option>
+              <option>Delivery</option>
+            </select>
+          </div>
+
+          <div class="mb-3" id="addressSection" style="display:none;">
+            <label class="form-label">Address</label>
+            <input type="text" id="address" class="form-control">
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100">
+            Place Order
+          </button>
+
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- RECEIPT MODAL -->
+<div class="modal fade" id="receiptModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header bg-dark text-white">
+        <h5 class="modal-title">Order Receipt</h5>
+      </div>
+
+      <div class="modal-body" id="receiptContent"></div>
+
+      <div class="modal-footer">
+        <button class="btn btn-primary" onclick="window.print()">
+          Print Receipt
+        </button>
+        <button class="btn btn-secondary" data-bs-dismiss="modal">
+          Close
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- External Script -->
+<script src="script.js"></script>
+
+</body>
+</html>
